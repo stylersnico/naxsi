@@ -334,8 +334,8 @@ static void st_assign_char(stoken_t *st, const char stype, size_t pos,
 
 static void st_assign(stoken_t *st, const char stype, size_t pos, size_t len,
                       const char *value) {
-    const size_t MSIZE = LIBINJECTION_SQLI_TOKEN_SIZE;
-    size_t last = len < MSIZE ? len : (MSIZE - 1);
+    const size_t NAXSI_MSIZE = LIBINJECTION_SQLI_TOKEN_SIZE;
+    size_t last = len < NAXSI_MSIZE ? len : (NAXSI_MSIZE - 1);
     st->type = (char)stype;
     st->pos = pos;
     st->len = last;
