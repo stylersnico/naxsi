@@ -1,6 +1,7 @@
 # Fixes on top of naxsi 1.8
 
-Branch `release-1.8-patched`, tags `1.8-pN`. Base: upstream tag `1.8`, one commit per fix. It exists until
+Merged in `main`; branch `release-1.8-patched` and tags `1.8-pN` have the same fixes on top of upstream tag `1.8`, one
+commit per fix. Proposed upstream in [PR #258](https://github.com/wargio/naxsi/pull/258). They exist until
 [wargio/naxsi](https://github.com/wargio/naxsi) ships these fixes; once a release does, use upstream again.
 
 ## Fixes
