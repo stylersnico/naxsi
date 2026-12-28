@@ -1,5 +1,11 @@
 ![naxsi](logo.png)
 
+> **Patched naxsi 1.8, maintained until upstream is fixed.** This branch is the upstream 1.8 release plus the fixes
+> listed in [PATCHES.md](PATCHES.md), with how they were made and tested. Upstream project:
+> [wargio/naxsi](https://github.com/wargio/naxsi). Builds for the nginx of your system:
+> [Debian](https://github.com/stylersnico/naxsi-debian-rebuild),
+> [FreeBSD](https://github.com/stylersnico/naxsi-freebsd-rebuild).
+
 ![Last Release](https://img.shields.io/github/v/release/wargio/naxsi)
 
 ## Sponsors
