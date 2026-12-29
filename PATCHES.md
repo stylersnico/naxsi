@@ -43,6 +43,7 @@ requests with a body and on whitelists that worked only because of 3.
 | --- | --- |
 | Upstream suite (Test::Nginx, 760 tests), ASan + UBSan | 760 pass on 1.8 and on this branch, 0 sanitizer reports |
 | New tests: `44security_fixes.t` (29), `44multipart_part_headers.t` (3) | 32 pass; on 1.8, 17 of the 29 fail (the others check that normal requests still work) |
+| Python suite used by the upstream CI (`.scripts/ci-test.sh`), nginx 1.26.3, 1.30.8 and 1.31.9 | 699 of 699 pass (667 existing, 32 new) |
 | Fix 1: 402 blocked requests with an 8 MB denied page, HTTP/1.1 and HTTP/2 | 1.8 keeps 229 sockets open, this branch 0 |
 | Fix 10: 160 requests with long log lines | 1.8 writes 48 lines in text format, this branch 0 |
 | Mutation fuzzing (JSON, multipart, url-encoded), 2 processes, 10 min, ASan + UBSan | 1,457,839 requests, no crash, 0 sanitizer reports |
@@ -51,6 +52,9 @@ requests with a body and on whitelists that worked only because of 3.
 | FreeBSD: 8 attacks and 4 controls blocked, 7 legitimate requests accepted, 61,555 fuzzed requests | pass, no crash |
 | FreeBSD, fix 1: 200 blocked requests | module of the `nginx-full` package keeps 200 dead sockets, this branch 0 |
 | FreeBSD production reverse proxy: binary upgrade under traffic (115 requests) | none failed |
+
+The 760 and 792 figures are for the Perl suite (Test::Nginx). The Python suite was only run on 2026-12-29: until then the
+new test files, including those in tag `1.8-p2`, did not work with it. Only their request format changed, not the code.
 
 Environment:
 
