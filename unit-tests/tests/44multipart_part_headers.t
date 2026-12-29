@@ -38,7 +38,7 @@ location /RequestDenied {
 --- more_headers
 Content-Type: multipart/form-data; boundary=XyZ
 --- request eval
-"POST /foobar\n--XyZ\r\nContent-Disposition: form-data; name=\"action\"\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\nverify\r\n--XyZ\r\nContent-Disposition: form-data; name=\"f\"; filename=\"a.png\"\r\nContent-Type: image/png\r\n\r\nPNGDATA\r\n--XyZ--\r\n"
+"POST /foobar\r\n--XyZ\r\nContent-Disposition: form-data; name=\"action\"\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\nverify\r\n--XyZ\r\nContent-Disposition: form-data; name=\"f\"; filename=\"a.png\"\r\nContent-Type: image/png\r\n\r\nPNGDATA\r\n--XyZ--\r\n"
 --- error_code: 200
 
 === MPH 1: multipart: payload after extra part headers is checked
@@ -69,7 +69,7 @@ location /RequestDenied {
 --- more_headers
 Content-Type: multipart/form-data; boundary=XyZ
 --- request eval
-"POST /foobar\n--XyZ\r\nContent-Disposition: form-data; name=\"q\"\r\nContent-Type: text/plain\r\nContent-Transfer-Encoding: 8bit\r\n\r\n<script>alert(1)</script>\r\n--XyZ--\r\n"
+"POST /foobar\r\n--XyZ\r\nContent-Disposition: form-data; name=\"q\"\r\nContent-Type: text/plain\r\nContent-Transfer-Encoding: 8bit\r\n\r\n<script>alert(1)</script>\r\n--XyZ--\r\n"
 --- error_code: 412
 
 === MPH 2: multipart: second Content-Disposition header is malformed
@@ -100,6 +100,6 @@ location /RequestDenied {
 --- more_headers
 Content-Type: multipart/form-data; boundary=XyZ
 --- request eval
-"POST /foobar\n--XyZ\r\nContent-Disposition: form-data; name=\"a\"\r\nContent-Disposition: form-data; name=\"b\"\r\n\r\nhello\r\n--XyZ--\r\n"
+"POST /foobar\r\n--XyZ\r\nContent-Disposition: form-data; name=\"a\"\r\nContent-Disposition: form-data; name=\"b\"\r\n\r\nhello\r\n--XyZ--\r\n"
 --- error_code: 412
 
