@@ -30,8 +30,9 @@ requests with a body and on whitelists that worked only because of 3.
 
 ## How the fixes were made
 
-- **AI**: the audit, the fixes and their tests were written by Claude Opus 5.5 (Anthropic) in Claude Code, working on
-  its own; Claude Opus 5.6 re-ran the tests and prepared this branch.
+I made them with Claude (Anthropic) in Claude Code: I bring the machines, the logic and the tests, it writes the code.
+Opus 5.5 did the audit, the fixes and their tests; Opus 5.6 ran the tests again and prepared this branch.
+
 - **Review**: I went over the fixes myself, and the naxsi maintainer approved them on 28 December 2026 in
   [PR #258](https://github.com/wargio/naxsi/pull/258) (fixes 1 to 10, not merged yet). Read the commits before relying
   on them.
